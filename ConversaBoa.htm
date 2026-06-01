@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3d3e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ConversaBoa">
+  <title>ConversaBoa</title>
+  <link rel="manifest" href="http://127.0.0.1:5178/conversaboa-manifest.webmanifest">
+  <link rel="icon" href="http://127.0.0.1:5178/conversaboa-icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5ef;
+      --panel: #ffffff;
+      --ink: #17211f;
+      --muted: #66716d;
+      --line: #d9ded7;
+      --soft: #edf3ee;
+      --brand: #0f3d3e;
+      --brand-2: #d44f37;
+      --brand-3: #e5b84b;
+      --ok: #247a55;
+      --shadow: 0 18px 38px rgba(23, 33, 31, .09);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(15, 61, 62, .08) 0, rgba(15, 61, 62, 0) 300px),
+        var(--bg);
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 18px 0 28px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 56px;
+      padding: 4px 0 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      border-radius: var(--radius);
+      color: #fff;
+      background: var(--brand);
+      box-shadow: 0 10px 26px rgba(15, 61, 62, .23);
+    }
+
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .tagline {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: .91rem;
+      line-height: 1.35;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--brand);
+      background: rgba(255, 255, 255, .72);
+      font-size: .88rem;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--ok);
+      box-shadow: 0 0 0 4px rgba(36, 122, 85, .12);
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(360px, 1.05fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .88);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .62);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: .98rem;
+      letter-spacing: 0;
+    }
+
+    .panel-subtitle {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.35;
+    }
+
+    .panel-body {
+      padding: 16px;
+    }
+
+    .input-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .dropzone {
+      position: relative;
+      display: grid;
+      gap: 10px;
+      min-height: 180px;
+      padding: 18px;
+      border: 1px dashed #aeb8b1;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(15, 61, 62, .05), rgba(229, 184, 75, .10)),
+        #fbfcfa;
+      overflow: hidden;
+    }
+
+    .dropzone.has-image {
+      padding: 0;
+      border-style: solid;
+      background: #111;
+    }
+
+    .dropzone input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .drop-empty {
+      display: grid;
+      align-content: center;
+      justify-items: start;
+      gap: 8px;
+      min-height: 144px;
+    }
+
+    .drop-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius);
+      color: var(--brand);
+      background: #e6efea;
+    }
+
+    .drop-icon svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .drop-title {
+      margin: 0;
+      font-weight: 760;
+      line-height: 1.25;
+    }
+
+    .drop-copy {
+      margin: 0;
+      max-width: 36rem;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.42;
+    }
+
+    .preview {
+      display: none;
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      background: #111;
+    }
+
+    .dropzone.has-image .preview {
+      display: block;
+    }
+
+    .dropzone.has-image .drop-empty {
+      display: none;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    label {
+      font-size: .82rem;
+      color: #394541;
+      font-weight: 720;
+    }
+
+    textarea,
+    input[type="text"],
+    select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 11px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+      box-shadow: 0 0 0 0 rgba(15, 61, 62, 0);
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.42;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus,
+    select:focus {
+      border-color: rgba(15, 61, 62, .58);
+      box-shadow: 0 0 0 4px rgba(15, 61, 62, .10);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f4f7f4;
+    }
+
+    .segmented input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      color: #50605b;
+      font-size: .82rem;
+      text-align: center;
+      white-space: nowrap;
+      transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+    }
+
+    .segmented input:checked + label {
+      color: #fff;
+      background: var(--brand);
+      box-shadow: 0 6px 14px rgba(15, 61, 62, .18);
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--brand-2);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      max-width: 100%;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 10px 13px;
+      color: #fff;
+      background: var(--brand);
+      font-weight: 760;
+      text-decoration: none;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 18px rgba(15, 61, 62, .18);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .btn.secondary {
+      color: var(--brand);
+      border-color: var(--line);
+      background: #fff;
+    }
+
+    .btn.ghost {
+      color: #52625d;
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .btn.warn {
+      color: #fff;
+      background: var(--brand-2);
+    }
+
+    .btn[disabled] {
+      opacity: .62;
+      cursor: wait;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .progress {
+      display: none;
+      overflow: hidden;
+      height: 8px;
+      border-radius: 99px;
+      background: #e6ebe7;
+    }
+
+    .progress.active {
+      display: block;
+    }
+
+    .progress span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--brand), var(--brand-3), var(--brand-2));
+      transition: width .18s ease;
+    }
+
+    .readout {
+      display: none;
+      padding: 10px 11px;
+      border: 1px solid #d9e4dc;
+      border-radius: var(--radius);
+      color: #31423d;
+      background: #f4faf6;
+      font-size: .88rem;
+      line-height: 1.44;
+      white-space: pre-wrap;
+    }
+
+    .readout.visible {
+      display: block;
+    }
+
+    .results {
+      display: grid;
+      gap: 12px;
+    }
+
+    .empty-state {
+      display: grid;
+      place-items: center;
+      min-height: 410px;
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+      background:
+        linear-gradient(120deg, rgba(229, 184, 75, .12), rgba(15, 61, 62, .07)),
+        #fff;
+    }
+
+    .empty-art {
+      display: grid;
+      place-items: center;
+      width: min(220px, 70vw);
+      aspect-ratio: 1 / .8;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, #ffffff 0 19%, #f2f5f1 19% 100%);
+      box-shadow: 0 16px 34px rgba(23, 33, 31, .10);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      left: 20px;
+      right: 52px;
+      height: 22px;
+      border-radius: 8px 8px 8px 2px;
+      background: #dfe9e2;
+    }
+
+    .bubble.one {
+      top: 56px;
+    }
+
+    .bubble.two {
+      top: 88px;
+      right: 88px;
+    }
+
+    .bubble.three {
+      right: 20px;
+      left: 72px;
+      top: 126px;
+      border-radius: 8px 8px 2px 8px;
+      background: #d44f37;
+      opacity: .9;
+    }
+
+    .empty-state strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .empty-state p {
+      max-width: 31rem;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .summary {
+      display: none;
+      gap: 8px;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--line);
+      background: #f8fbf8;
+      color: #42504c;
+      font-size: .9rem;
+      line-height: 1.45;
+    }
+
+    .summary.visible {
+      display: grid;
+    }
+
+    .summary-row {
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    .summary-row b {
+      color: var(--brand);
+    }
+
+    .answer-card {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 10px 22px rgba(23, 33, 31, .07);
+    }
+
+    .answer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .answer-type {
+      display: inline-flex;
+      align-items: center;
+      min-height: 27px;
+      padding: 5px 8px;
+      border-radius: 99px;
+      color: var(--brand);
+      background: #e8f0eb;
+      font-size: .78rem;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .score {
+      color: var(--muted);
+      font-size: .78rem;
+      white-space: nowrap;
+    }
+
+    .answer-text {
+      margin: 0;
+      color: #1c2926;
+      font-size: 1.02rem;
+      line-height: 1.46;
+    }
+
+    .answer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini {
+      min-height: 34px;
+      padding: 7px 10px;
+      font-size: .84rem;
+      font-weight: 740;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 8px;
+      max-height: 260px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .history-item {
+      display: grid;
+      gap: 4px;
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: inherit;
+      background: #fff;
+      text-align: left;
+    }
+
+    .history-item span {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .history-item b {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: .88rem;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      z-index: 5;
+      transform: translateX(-50%) translateY(120%);
+      max-width: min(420px, calc(100vw - 28px));
+      padding: 11px 13px;
+      border-radius: var(--radius);
+      color: #fff;
+      background: #17211f;
+      box-shadow: 0 18px 34px rgba(23, 33, 31, .24);
+      font-size: .92rem;
+      transition: transform .22s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .privacy {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      padding: 10px 11px;
+      border: 1px solid #d7e2da;
+      border-radius: var(--radius);
+      background: #f3faf5;
+      color: #42514c;
+      font-size: .84rem;
+      line-height: 1.35;
+    }
+
+    .privacy svg {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      color: var(--ok);
+    }
+
+    @media (max-width: 960px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .empty-state {
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .app {
+        width: min(100% - 20px, 1180px);
+        padding-top: 10px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .status {
+        width: 100%;
+        justify-content: center;
+      }
+
+      h1 {
+        font-size: 1.25rem;
+      }
+
+      .grid-2,
+      .segmented {
+        grid-template-columns: 1fr;
+      }
+
+      .segmented label {
+        justify-content: flex-start;
+        padding-left: 12px;
+      }
+
+      .panel-body,
+      .panel-header {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .toolbar .btn {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-3.4-.7L3 21l1.2-5.6A8.5 8.5 0 1 1 21 12Z"></path>
+            <path d="M8.4 11.5h.1"></path>
+            <path d="M12 11.5h.1"></path>
+            <path d="M15.6 11.5h.1"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>ConversaBoa</h1>
+          <p class="tagline">Respostas rápidas, naturais e com presença.</p>
+        </div>
+      </div>
+      <div class="status" title="O app roda no navegador e pode ser instalado como PWA.">
+        <span class="status-dot"></span>
+        <span id="connectionText">Pronto para usar</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="panel" aria-labelledby="setupTitle">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="setupTitle">Entrada</h2>
+            <p class="panel-subtitle">Print, contexto e intenção da resposta.</p>
+          </div>
+        </div>
+        <div class="panel-body input-stack">
+          <label class="dropzone" id="dropzone">
+            <input id="imageInput" type="file" accept="image/*" capture="environment" aria-label="Enviar print da conversa">
+            <img class="preview" id="preview" alt="Print enviado">
+            <span class="drop-empty">
+              <span class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="m3 15 4-4 4 4 3-3 7 7"></path>
+                  <path d="M14 8h.1"></path>
+                </svg>
+              </span>
+              <span class="drop-title">Toque para enviar o print ou foto</span>
+              <span class="drop-copy">Use print de conversa, story, 
+selfie, paisagem ou qualquer foto. Se o app não identificar tudo 
+sozinho, complete nos campos abaixo.</span>
+            </span>
+          </label>
+
+          <div class="toolbar">
+            <button class="btn secondary" id="ocrButton" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scan-text" aria-hidden="true" class="lucide lucide-scan-text"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 8h8"></path><path d="M7 12h10"></path><path d="M7 16h6"></path></svg>
+              Ler print
+            </button>
+            <button class="btn ghost" id="clearImageButton" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="image-off" aria-hidden="true" class="lucide lucide-image-off"><line x1="2" x2="22" y1="2" y2="22"></line><path d="M10.41 10.41a2 2 0 1 1-2.83-2.83"></path><line x1="13.5" x2="6" y1="13.5" y2="21"></line><line x1="18" x2="21" y1="12" y2="15"></line><path d="M3.59 3.59A1.99 1.99 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59"></path><path d="M21 15V5a2 2 0 0 0-2-2H9"></path></svg>
+              Remover print
+            </button>
+          </div>
+
+          <div class="progress" id="ocrProgress" aria-hidden="true"><span id="ocrBar"></span></div>
+          <div class="readout" id="ocrReadout"></div>
+
+          <div class="field">
+            <label for="messageInput">Última mensagem, legenda ou contexto principal</label>
+            <textarea id="messageInput" placeholder="Ex.: Ela respondeu 'haha talvez' ou postou uma foto na praia ao pôr do sol."></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="platformInput">Onde é a conversa</label>
+              <select id="platformInput">
+                <option value="Tinder" selected="selected">Tinder</option>
+                <option value="Instagram">Instagram</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Bumble">Bumble</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="goalInput">O que você quer agora</label>
+              <select id="goalInput">
+                <option value="puxar assunto">Puxar assunto</option>
+                <option value="responder" selected="selected">Responder bem</option>
+                <option value="iniciar pela foto">Iniciar pela foto</option>
+                <option value="flertar">Flertar</option>
+                <option value="chamar para sair">Chamar para sair</option>
+                <option value="recuperar conversa fria">Recuperar conversa fria</option>
+                <option value="elogiar">Elogiar sem exagero</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="imageKindInput">Tipo de imagem</label>
+              <select id="imageKindInput">
+                <option value="conversa" selected="selected">Print de conversa</option>
+                <option value="selfie">Selfie ou foto pessoal</option>
+                <option value="look">Look ou espelho</option>
+                <option value="paisagem">Paisagem ou viagem</option>
+                <option value="comida">Comida ou drink</option>
+                <option value="pet">Pet</option>
+                <option value="treino">Treino ou esporte</option>
+                <option value="evento">Show, festa ou evento</option>
+                <option value="arte">Arte, livro ou música</option>
+                <option value="meme">Meme ou humor</option>
+                <option value="outro">Outro estilo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="visualInput">O que aparece na foto</label>
+              <input id="visualInput" type="text" placeholder="Ex.: praia ao pôr do sol, café bonito, cachorro, look preto">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Tom</label>
+            <div class="segmented" role="radiogroup" aria-label="Tom da resposta">
+              <input id="toneNatural" name="tone" type="radio" value="natural" checked="checked">
+              <label for="toneNatural">Natural</label>
+              <input id="toneConfident" name="tone" type="radio" value="confiante">
+              <label for="toneConfident">Confiante</label>
+              <input id="toneFunny" name="tone" type="radio" value="bem-humorado">
+              <label for="toneFunny">Humor</label>
+              <input id="toneElegant" name="tone" type="radio" value="elegante">
+              <label for="toneElegant">Elegante</label>
+              <input id="toneDirect" name="tone" type="radio" value="direto">
+              <label for="toneDirect">Direto</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="interestRange">Nível de interesse</label>
+            <div class="range-row">
+              <span>Sutil</span>
+              <input id="interestRange" type="range" min="1" max="5" value="3">
+              <span>Claro</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="detailInput">Detalhe para deixar com a sua cara</label>
+            <input id="detailInput" type="text" placeholder="Ex.: café, música, praia, treino, viagem, humor seco">
+          </div>
+
+          <div class="toolbar">
+            <button class="btn" id="generateButton" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+              Criar respostas
+            </button>
+            <button class="btn secondary" id="surpriseButton" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wand-sparkles" aria-hidden="true" class="lucide lucide-wand-sparkles"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"></path><path d="m14 7 3 3"></path><path d="M5 6v4"></path><path d="M19 14v4"></path><path d="M10 2v2"></path><path d="M7 8H3"></path><path d="M21 16h-4"></path><path d="M11 3H9"></path></svg>
+              Ideia diferente
+            </button>
+            <button class="btn ghost" id="resetButton" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rotate-ccw" aria-hidden="true" class="lucide lucide-rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+              Limpar
+            </button>
+          </div>
+
+          <div class="privacy">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" aria-hidden="true" class="lucide lucide-shield-check"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <span>O print ou foto fica no navegador. A leitura 
+automática usa OCR para texto; para detalhes visuais, descreva o que 
+aparece na imagem.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="resultsTitle">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="resultsTitle">Opções prontas</h2>
+            <p class="panel-subtitle">Escolha uma, ajuste uma palavra e mande.</p>
+          </div>
+          <button class="btn secondary mini" id="copyBestButton" type="button" disabled="disabled">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+            Melhor
+          </button>
+        </div>
+        <div class="summary" id="summary"></div>
+        <div class="panel-body">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-art" aria-hidden="true">
+              <span class="bubble one"></span>
+              <span class="bubble two"></span>
+              <span class="bubble three"></span>
+            </div>
+            <div>
+              <strong>As respostas aparecem aqui.</strong>
+              <p>O app equilibra interesse, leveza e uma pergunta que mantém a conversa andando.</p>
+            </div>
+          </div>
+          <div class="results" id="results"></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel" style="margin-top:18px" aria-labelledby="historyTitle">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title" id="historyTitle">Histórico</h2>
+          <p class="panel-subtitle">Últimas ideias geradas neste aparelho.</p>
+        </div>
+        <button class="btn ghost mini" id="clearHistoryButton" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          Apagar
+        </button>
+      </div>
+      <div class="panel-body">
+        <div class="history-list" id="historyList"><div class="panel-subtitle">Nenhuma resposta salva ainda.</div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="ConversaBoa_files/lucide.min.js"></script>
+  <script src="ConversaBoa_files/tesseract.min.js"></script>
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+
+    const state = {
+      imageFile: null,
+      imageDataUrl: "",
+      ocrText: "",
+      lastAnswers: []
+    };
+
+    const elements = {
+      imageInput: $("#imageInput"),
+      dropzone: $("#dropzone"),
+      preview: $("#preview"),
+      ocrButton: $("#ocrButton"),
+      clearImageButton: $("#clearImageButton"),
+      ocrProgress: $("#ocrProgress"),
+      ocrBar: $("#ocrBar"),
+      ocrReadout: $("#ocrReadout"),
+      messageInput: $("#messageInput"),
+      platformInput: $("#platformInput"),
+      goalInput: $("#goalInput"),
+      imageKindInput: $("#imageKindInput"),
+      visualInput: $("#visualInput"),
+      interestRange: $("#interestRange"),
+      detailInput: $("#detailInput"),
+      generateButton: $("#generateButton"),
+      surpriseButton: $("#surpriseButton"),
+      resetButton: $("#resetButton"),
+      results: $("#results"),
+      emptyState: $("#emptyState"),
+      summary: $("#summary"),
+      toast: $("#toast"),
+      copyBestButton: $("#copyBestButton"),
+      historyList: $("#historyList"),
+      clearHistoryButton: $("#clearHistoryButton"),
+      connectionText: $("#connectionText")
+    };
+
+    const toneWords = {
+      natural: {
+        opener: "Boa",
+        wink: "gostei disso",
+        close: "me conta",
+        invite: "vamos transformar isso num café?"
+      },
+      confiante: {
+        opener: "Gostei da tua energia",
+        wink: "tem um jeito bom aí",
+        close: "quero entender melhor",
+        invite: "acho que isso rende um encontro bom"
+      },
+      "bem-humorado": {
+        opener: "Ok, isso me ganhou um pouco",
+        wink: "aí você complica minha pose de misterioso",
+        close: "agora preciso saber",
+        invite: "isso merece uma continuação fora daqui"
+      },
+      elegante: {
+        opener: "Gostei do jeito que você colocou isso",
+        wink: "tem charme nessa resposta",
+        close: "fiquei curioso",
+        invite: "seria ótimo continuar isso pessoalmente"
+      },
+      direto: {
+        opener: "Vou ser direto",
+        wink: "eu curti você",
+        close: "quero saber mais",
+        invite: "topa sair comigo?"
+      }
+    };
+
+    const topicHints = [
+      { key: "viagem", terms: ["viagem", "viajar", "praia", "trip", "aeroporto", "mala", "ferias"], question: "qual foi o lugar que mais te surpreendeu?" },
+      { key: "musica", terms: ["musica", "show", "spotify", "banda", "cantor", "playlist"], question: "qual música combina com seu dia hoje?" },
+      { key: "comida", terms: ["comida", "jantar", "cafe", "pizza", "sushi", "restaurante", "vinho"], question: "você é mais café tranquilo ou jantar sem pressa?" },
+      { key: "treino", terms: ["treino", "academia", "corrida", "cross", "fit", "esporte"], question: "você treina por disciplina ou por terapia?" },
+      { key: "trabalho", terms: ["trabalho", "plantao", "faculdade", "estudo", "reuniao", "job"], question: "qual parte do seu dia merecia um replay?" },
+      { key: "humor", terms: ["kkk", "haha", "rir", "engracado", "meme"], question: "te fazer rir é uma meta aceitável por aqui?" },
+      { key: "pet", terms: ["cachorro", "gato", "pet", "dog", "cat"], question: "preciso competir por atenção ou já entro em paz nessa história?" }
+    ];
+
+    const starters = [
+      "Vi uma mistura boa de charme com perigo leve aqui. Qual parte do seu perfil mais entrega quem você é de verdade?",
+      "Tem algo no seu jeito que parece render conversa boa. Você costuma ser mais espontânea ou mais observadora?",
+      "Vou fugir do 'oi, tudo bem': qual detalhe pequeno do seu dia te deixou de bom humor?",
+      "Seu perfil passou uma energia difícil de ignorar. O que você faria hoje se a agenda deixasse?",
+      "A pergunta importante: voce prefere uma conversa que comeca leve ou uma que ja entra em assunto bom?"
+    ];
+
+    const alternateHooks = [
+      "Pergunta honesta: qual e a melhor forma de ganhar sua atencao sem fingir que sou bom em frases prontas?",
+      "Tenho uma teoria: você parece tranquila, mas com um caos interessante por trás. Acertei ou viajei?",
+      "Vou arriscar: você tem cara de quem responde melhor quando a conversa não parece entrevista.",
+      "Se essa conversa tivesse trilha sonora, eu chutaria algo entre leve e perigoso. Qual seria?",
+      "Me dá uma pista: pra você, o charme está mais no papo, na atitude ou no timing?"
+    ];
+
+    const imageKindLabels = {
+      conversa: "print de conversa",
+      selfie: "selfie ou foto pessoal",
+      look: "look ou foto no espelho",
+      paisagem: "paisagem ou viagem",
+      comida: "comida ou drink",
+      pet: "pet",
+      treino: "treino ou esporte",
+      evento: "show, festa ou evento",
+      arte: "arte, livro ou música",
+      meme: "meme ou humor",
+      outro: "foto"
+    };
+
+    const photoOpeners = {
+      selfie: [
+        "Essa foto tem uma energia boa, daquelas que parecem espontâneas sem tentar demais. Qual era o mood do momento?",
+        "Gostei do teu jeito nessa foto. Tem mais cara de momento planejado ou saiu no impulso?",
+        "Vou fugir do elogio óbvio: a foto chama atenção, mas fiquei curioso pelo contexto."
+      ],
+      look: [
+        "Esse look tem personalidade. Foi escolha pensada ou você simplesmente acordou perigosa assim?",
+        "A foto entregou estilo sem fazer esforço. Qual detalhe do look você mais curtiu?",
+        "Gostei da combinação. Tem cara de quem sabe o efeito que causa."
+      ],
+      paisagem: [
+        "Essa paisagem parece daquelas que melhoram qualquer conversa. Você é mais de viajar para descansar ou para colecionar história?",
+        "A foto passou paz, mas também deu vontade de saber o que estava acontecendo fora do enquadramento.",
+        "Esse lugar tem cara de render uma boa história. Foi viagem planejada ou achado do destino?"
+      ],
+      comida: [
+        "Essa foto abriu uma dúvida importante: você escolhe lugar pela comida, pelo ambiente ou pela companhia?",
+        "Bom gosto detectado. Agora preciso saber se isso foi indicação ou descoberta sua.",
+        "Essa foto me convenceu mais que muita bio por aí. Você é do time que compartilha ou protege o prato?"
+      ],
+      pet: [
+        "Essa foto já começou com vantagem: pet na conversa sempre aumenta o nível. Qual é a personalidade dele?",
+        "Gostei do coadjuvante da foto. Preciso conquistar você ou primeiro passar pela aprovação dele?",
+        "Essa imagem tem energia de pessoa que tem boas histórias em casa."
+      ],
+      treino: [
+        "Essa foto tem disciplina, mas também parece ter um pouco de terapia envolvida. Acertei?",
+        "Gostei da energia. Você treina por foco, por saúde ou porque sair de lá muda o dia?",
+        "A foto passou determinação. Agora quero saber: você é mais constância ou intensidade?"
+      ],
+      evento: [
+        "Essa foto tem cara de noite que rendeu história. Qual foi a melhor parte?",
+        "Gostei da vibe. Você é mais de curtir no meio da bagunça ou observar tudo de canto?",
+        "Essa imagem parece ter trilha sonora. Que música combinaria com esse momento?"
+      ],
+      arte: [
+        "Isso já é um ótimo filtro de conversa: gosto de quem repara nesse tipo de detalhe. O que te pegou aí?",
+        "A foto tem uma vibe interessante. Você costuma escolher pelo sentimento ou pela estética?",
+        "Curti esse lado mais cultural. Qual foi a última coisa que realmente prendeu sua atenção?"
+      ],
+      meme: [
+        "Ok, isso me fez rir. Humor bom é perigoso porque dá vontade de continuar conversando.",
+        "Esse meme me fez pensar que sua conversa deve ser menos óbvia que a média. Confere?",
+        "Se esse é seu tipo de humor, já temos um ponto a favor."
+      ],
+      outro: [
+        "Essa foto tem um detalhe que dá vontade de perguntar o contexto. Qual é a história por trás?",
+        "Vou pelo caminho menos óbvio: o que essa imagem diz sobre você que a legenda não explicou?",
+        "Tem algo nessa foto que parece render assunto. Me conta a parte que não aparece de primeira."
+      ]
+    };
+
+    function normalize(text) {
+      return (text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function getTone() {
+      return document.querySelector("input[name='tone']:checked")?.value || "natural";
+    }
+
+    function detectTopic(text, detail) {
+      const haystack = normalize(`${text} ${detail}`);
+      return topicHints.find((topic) => topic.terms.some((term) => haystack.includes(term))) || null;
+    }
+
+    function analyzeConversation(text, goal, platform, detail) {
+      const clean = text.trim();
+      const normalized = normalize(clean);
+      const topic = detectTopic(clean, detail);
+      const shortReply = clean.length > 0 && clean.length < 32;
+      const hasQuestion = clean.includes("?");
+      const laugh = /(kkk|haha|rsrs|hahaha)/i.test(clean);
+      const cold = goal.includes("fria") || /sumid|desaparec|dias|tempo|visto/i.test(clean);
+      const story = platform === "Instagram" && /(story|stories|foto|post|reels|feed)/i.test(clean);
+      const opener = clean.length === 0 || (goal === "puxar assunto" && clean.length < 12);
+
+      let mood = "conversa aberta";
+      if (opener) mood = "inicio de conversa";
+      else if (cold) mood = "conversa fria";
+      else if (story) mood = "resposta a story";
+      else if (laugh) mood = "clima leve";
+      else if (hasQuestion) mood = "ela abriu uma pergunta";
+      else if (shortReply) mood = "resposta curta";
+
+      return { clean, normalized, topic, shortReply, hasQuestion, laugh, cold, story, opener, mood };
+    }
+
+    function pickQuestion(analysis, detail) {
+      if (analysis.topic) return analysis.topic.question;
+      if (detail.trim()) return `o que mais te pega nessa vibe de ${detail.trim()}?`;
+      if (analysis.story) return "qual foi a parte mais sincera desse momento?";
+      if (analysis.laugh) return "foi riso de aprovação ou eu ainda preciso melhorar?";
+      if (analysis.shortReply) return "me da uma pista melhor sobre voce?";
+      return "qual detalhe seu nao aparece de primeira aqui?";
+    }
+
+    function polishPortuguese(text) {
+      return text
+        .replace(/\bVoce\b/g, "Você")
+        .replace(/\bvoce\b/g, "você")
+        .replace(/\bvocê e\b/g, "você é")
+        .replace(/\bVocê e\b/g, "Você é")
+        .replace(/\bnao\b/g, "não")
+        .replace(/\bNao\b/g, "Não")
+        .replace(/\bnão e\b/g, "não é")
+        .replace(/\bNão e\b/g, "Não é")
+        .replace(/\bqual e\b/g, "qual é")
+        .replace(/\bQual e\b/g, "Qual é")
+        .replace(/\bja\b/g, "já")
+        .replace(/\bJa\b/g, "Já")
+        .replace(/\bso\b/g, "só")
+        .replace(/\bSo\b/g, "Só")
+        .replace(/\bcafe\b/g, "café")
+        .replace(/\bdificil\b/g, "difícil")
+        .replace(/\bproprio\b/g, "próprio")
+        .replace(/\btambem\b/g, "também")
+        .replace(/\bate\b/g, "até")
+        .replace(/\botimo\b/g, "ótimo")
+        .replace(/\botima\b/g, "ótima")
+        .replace(/\bhistoria\b/g, "história")
+        .replace(/\batencao\b/g, "atenção")
+        .replace(/\baceitavel\b/g, "aceitável")
+        .replace(/\bmisterio\b/g, "mistério")
+        .replace(/\bresponsavel\b/g, "responsável")
+        .replace(/\bserie\b/g, "série")
+        .replace(/\bepisodio\b/g, "episódio")
+        .replace(/\bcondicao\b/g, "condição")
+        .replace(/\beconomica\b/g, "econômica")
+        .replace(/\bprevisivel\b/g, "previsível")
+        .replace(/\bimpressao\b/g, "impressão")
+        .replace(/\bdramatico\b/g, "dramático")
+        .replace(/\bespontanea\b/g, "espontânea")
+        .replace(/\bespontaneo\b/g, "espontâneo")
+        .replace(/\bobvio\b/g, "óbvio")
+        .replace(/\bpressao\b/g, "pressão")
+        .replace(/\bversao\b/g, "versão")
+        .replace(/\bcurta e:/g, "curta é:")
+        .replace(/\btao\b/g, "tão")
+        .replace(/\bcomeca\b/g, "começa")
+        .replace(/\bcomecar\b/g, "começar")
+        .replace(/\bda vontade\b/g, "dá vontade")
+        .replace(/\bme da\b/g, "me dá")
+        .replace(/\bai\b/g, "aí")
+        .replace(/\bEntao\b/g, "Então")
+        .replace(/\bgratis\b/g, "grátis")
+        .replace(/\btrailer\b/g, "trailer")
+        .replace(/\benergias\b/g, "energias");
+    }
+
+    function cleanSentence(text) {
+      return text
+        .replace(/\s+/g, " ")
+        .replace(/\s+([,.!?])/g, "$1")
+        .trim();
+    }
+
+    function sentenceCase(text) {
+      const value = String(text || "").trim();
+      return value ? value.charAt(0).toUpperCase() + value.slice(1) : value;
+    }
+
+    function simplifySource(text) {
+      return String(text || "")
+        .replace(/^(ela|ele)\s+(respondeu|disse|mandou|falou|perguntou)\s*:?\s*/i, "")
+        .replace(/^mensagem\s+dela\s*:?\s*/i, "")
+        .trim();
+    }
+
+    function personalize(message, detail) {
+      if (!detail.trim()) return message;
+      const d = detail.trim().replace(/[.!?]+$/, "");
+      if (message.length > 125) return message;
+      return `${message} E sim, puxei pelo lado ${d} porque parece mais voce.`;
+    }
+
+    function isPhotoMode(input) {
+      return input.goal === "iniciar pela foto" || (input.imageKind && input.imageKind !== "conversa");
+    }
+
+    function photoSubject(input) {
+      return input.visual.trim() || input.detail.trim() || imageKindLabels[input.imageKind] || "foto";
+    }
+
+    function generatePhotoAnswers({ platform, tone, interest, detail, visual, imageKind, text, surpriseOnly = false }) {
+      const kind = imageKind && imageKind !== "conversa" ? imageKind : "outro";
+      const subject = photoSubject({ visual, detail, imageKind: kind });
+      const words = toneWords[tone] || toneWords.natural;
+      const interestHigh = Number(interest) >= 4;
+      const context = text.trim() ? `A legenda/contexto ajuda: "${simplifySource(text).slice(0, 90)}". ` : "";
+      const place = platform === "Instagram" ? "story" : platform === "Tinder" ? "perfil" : "foto";
+      const base = photoOpeners[kind] || photoOpeners.outro;
+      const answers = [];
+      const finish = () => answers.map((answer, index) => ({
+        ...answer,
+        score: Math.max(78, answer.score - index),
+        text: polishPortuguese(answer.text)
+      }));
+
+      if (surpriseOnly) {
+        answers.push({
+          type: "Fora do comum",
+          score: 98,
+          text: `Vou comentar do jeito menos genérico possível: essa foto de ${subject} parece ter uma história melhor que a legenda. Qual parte dela só entende quem estava ali?`
+        });
+      }
+
+      answers.push({
+        type: "Abrir pela foto",
+        score: 96,
+        text: `${context}Vi essa ${place} de ${subject} e achei um bom jeito de começar sem mandar um elogio pronto. Qual é a história por trás?`
+      });
+
+      answers.push({
+        type: "Natural",
+        score: 93,
+        text: base[0]
+      });
+
+      answers.push({
+        type: "Com interesse",
+        score: 90,
+        text: interestHigh
+          ? `${words.opener}. Essa foto chamou atenção de um jeito bom, mas fiquei mais curioso sobre a pessoa por trás dela.`
+          : `Essa foto chamou atenção sem precisar forçar. O que mais combina com você nesse momento?`
+      });
+
+      answers.push({
+        type: "Pergunta boa",
+        score: 88,
+        text: visual.trim()
+          ? `Esse detalhe de ${visual.trim()} ficou bom. Foi escolha pensada ou aconteceu naturalmente?`
+          : base[1]
+      });
+
+      answers.push({
+        type: "Leve",
+        score: 85,
+        text: detail.trim()
+          ? `Vou puxar pelo lado ${detail.trim()}: isso é algo bem seu ou foi só o clima da foto?`
+          : base[2]
+      });
+
+      return finish().slice(0, 5);
+    }
+
+    function generateAnswers({ text, platform, goal, tone, interest, detail, surpriseOnly = false }) {
+      const analysis = analyzeConversation(text, goal, platform, detail);
+      const words = toneWords[tone] || toneWords.natural;
+      const question = sentenceCase(pickQuestion(analysis, detail));
+      const interestHigh = Number(interest) >= 4;
+      const interestLow = Number(interest) <= 2;
+      const source = simplifySource(analysis.clean);
+      const answers = [];
+      const finish = (items = answers, rank = false) => items.map((answer, index) => ({
+        ...answer,
+        score: rank ? Math.max(76, answer.score - index) : answer.score,
+        text: polishPortuguese(answer.text)
+      }));
+
+      if (analysis.opener) {
+        const starterBase = detail.trim()
+          ? `Vi que ${detail.trim()} aparece no seu mundo e achei um bom ponto de partida. ${question}`
+          : starters[Math.floor(Math.random() * starters.length)];
+        answers.push({ type: "Abrir conversa", score: 96, text: starterBase });
+        answers.push({ type: "Diferente", score: 92, text: alternateHooks[Math.floor(Math.random() * alternateHooks.length)] });
+        answers.push({ type: "Leve", score: 90, text: `Vou comecar sem entrevista: me conta uma coisa pequena que melhora seu dia na hora.` });
+        answers.push({ type: "Confiante", score: 88, text: `${words.opener}. Seu perfil tem um detalhe que da vontade de puxar assunto sem enrolar.` });
+        answers.push({ type: "Convite futuro", score: 84, text: `Se a conversa for tao boa quanto a primeira impressao, eu ja vejo isso virando um cafe bem escolhido.` });
+        return finish();
+      }
+
+      if (analysis.cold) {
+        answers.push({ type: "Recuperar sem peso", score: 95, text: `A gente deixou essa conversa em modo pausa, mas acho que ainda tem assunto bom aqui. ${question}` });
+        answers.push({ type: "Humor leve", score: 91, text: `Voltei antes que essa conversa virasse item de museu. Me atualiza: como anda seu dia?` });
+        answers.push({ type: "Direto elegante", score: 88, text: `Sumir um pouco faz parte, mas eu curti seu jeito. Bora retomar de onde ficou bom?` });
+        answers.push({ type: "Diferente", score: 86, text: `Vou fingir que isso foi um intervalo dramatico da serie. Qual cena vem agora?` });
+        answers.push({ type: "Convite", score: 82, text: interestHigh ? `Acho que por mensagem a gente ja testou o suficiente. Topa um cafe essa semana?` : `Vamos dar uma segunda chance para essa conversa?` });
+        return finish();
+      }
+
+      if (goal === "chamar para sair") {
+        answers.push({ type: "Convite natural", score: 96, text: `${words.opener}. Acho que essa conversa ficaria melhor ao vivo. ${interestHigh ? "Topa um cafe essa semana?" : "Vamos marcar algo leve qualquer dia?"}` });
+        answers.push({ type: "Convite com contexto", score: 92, text: detail.trim() ? `Ja que ${detail.trim()} entrou no assunto, a gente podia usar isso como desculpa para se ver. O que acha?` : `Vou propor sem fazer discurso: um cafe, uma caminhada ou um drink tranquilo. Qual combina mais com voce?` });
+        answers.push({ type: "Direto", score: 89, text: `Curti conversar com voce. Quero te chamar para sair, mas sem pressa estranha: topa?` });
+        answers.push({ type: "Bem-humorado", score: 86, text: `Minha parte responsavel diz para continuar aqui. Minha parte sincera diz que isso renderia melhor ao vivo.` });
+        answers.push({ type: "Elegante", score: 84, text: `A conversa tem um ritmo bom. Se voce tambem estiver nessa, seria otimo continuar pessoalmente.` });
+        return finish();
+      }
+
+      if (goal === "elogiar") {
+        answers.push({ type: "Elogio natural", score: 95, text: `Tem uma coisa no seu jeito de falar que chama mais atencao do que foto bonita. Parece leve, mas com personalidade.` });
+        answers.push({ type: "Elogio sutil", score: 92, text: `Gostei da sua energia. Nao e aquele elogio pronto, e mais a impressao de que conversar com voce nao deve ser obvio.` });
+        answers.push({ type: "Com pergunta", score: 90, text: `${words.opener}. Voce passa uma vibe boa de quem tem historia para contar. ${question}` });
+        answers.push({ type: "Diferente", score: 87, text: `Voce tem cara de quem recebe cantada demais e pergunta boa de menos. Entao vou pela pergunta: ${question}` });
+        answers.push({ type: "Claro", score: 84, text: `Vou admitir: voce me chamou atencao. Agora quero saber se o papo acompanha.` });
+        return finish();
+      }
+
+      if (analysis.hasQuestion) {
+        answers.push({ type: "Responder e devolver", score: 96, text: `Boa pergunta. Eu iria pelo caminho mais sincero: ${interestHigh ? "quando a energia bate, eu prefiro descobrir sem enrolar." : "gosto quando a conversa vai ficando natural."} E voce? ${question}` });
+        answers.push({ type: "Leve", score: 92, text: `Eu responderia isso melhor com contexto, mas minha versao curta e: depende da companhia. No seu caso, fiquei curioso.` });
+        answers.push({ type: "Confiante", score: 89, text: `${words.opener}: eu gosto de gente que pergunta desse jeito. Agora minha vez: ${question}` });
+        answers.push({ type: "Diferente", score: 86, text: `Essa pergunta tem cara de teste. Vou aceitar, mas com uma condicao: depois voce responde tambem.` });
+        answers.push({ type: "Interesse claro", score: 83, text: `Curti a pergunta e curti mais ainda que veio de voce. ${question}` });
+        return finish();
+      }
+
+      if (analysis.laugh) {
+        answers.push({ type: "Humor com interesse", score: 95, text: `Esse "haha" pareceu um sinal verde pequeno. Agora preciso saber: o que transforma esse talvez em um "quando?"` });
+        answers.push({ type: "Provocação leve", score: 92, text: `Gostei desse talvez. Ele tem cara de quem quer ser convencido do jeito certo.` });
+        answers.push({ type: "Natural", score: 90, text: `Fechado, entao vou melhorar o convite em vez de insistir. Voce prefere algo tranquilo ou algo mais espontaneo?` });
+        answers.push({ type: "Direta sem pressão", score: 87, text: `Justo. Eu curto quando a vontade aparece sem pressa. Mas admito que fiquei com vontade de te chamar direito.` });
+        answers.push({ type: "Diferente", score: 84, text: `Esse talvez veio com suspense. Vou tratar como trailer e tentar ganhar o episodio completo.` });
+        return finish();
+      }
+
+      if (analysis.shortReply) {
+        answers.push({ type: "Puxar mais", score: 94, text: `Essa resposta foi curta, mas deixou margem para curiosidade. ${question}` });
+        answers.push({ type: "Provocar leve", score: 91, text: `So isso? Achei que voce tinha mais perigo de conversa boa do que essa amostra gratis.` });
+        answers.push({ type: "Natural", score: 89, text: `Ok, vou considerar isso um sinal verde pequeno. Me da uma pista: ${question}` });
+        answers.push({ type: "Direto", score: 86, text: `Gostei, mas quero uma resposta menos economica. O que voce realmente acha?` });
+        answers.push({ type: "Diferente", score: 84, text: `Essa mensagem veio em modo trailer. Quero o episodio completo.` });
+        return finish();
+      }
+
+      const reference = source.length > 0 && source.length < 110 ? `sobre "${source.replace(/"/g, "'")}"` : "sobre isso";
+      answers.push({ type: "Natural", score: 95, text: cleanSentence(`${words.opener}, ${reference} eu gostei do caminho. ${question}`) });
+      answers.push({ type: "Flertando", score: 92, text: cleanSentence(`${words.wink}. Voce tem um jeito de responder que da vontade de continuar. ${question}`) });
+      answers.push({ type: "Curioso", score: 90, text: cleanSentence(`Agora fiquei curioso de verdade: ${question}`) });
+      answers.push({ type: "Diferente", score: 87, text: cleanSentence(`Vou ler isso como um convite discreto para eu puxar um assunto melhor. Entao vai: ${question}`) });
+      answers.push({ type: "Convite suave", score: 84, text: interestLow ? `Isso rende papo. Vamos continuar sem pressa e ver onde vai?` : `${words.invite.charAt(0).toUpperCase() + words.invite.slice(1)} Sem roteiro, so conversa boa.` });
+
+      if (surpriseOnly) {
+        answers.unshift({ type: "Fora do comum", score: 98, text: `Vou te responder de um jeito menos previsivel: se eu tivesse que adivinhar uma coisa sobre voce agora, diria que tem mais camada ai do que voce entrega de primeira. Acertei?` });
+      }
+
+      return finish(answers.slice(0, 5), true);
+    }
+
+    function renderSummary(input, analysis) {
+      const photoMode = isPhotoMode(input);
+      elements.summary.classList.add("visible");
+      elements.summary.innerHTML = `
+        <div class="summary-row"><b>Leitura:</b><span>${escapeHtml(photoMode ? imageKindLabels[input.imageKind] || "foto" : analysis.mood)} em ${escapeHtml(input.platform)}.</span></div>
+        <div class="summary-row"><b>Estratégia:</b><span>${photoMode ? "abrir conversa pelo detalhe visual, fugir do elogio genérico e pedir contexto" : "mostrar interesse " + (Number(input.interest) >= 4 ? "com clareza" : Number(input.interest) <= 2 ? "com sutileza" : "com equilíbrio") + ", manter leveza e devolver uma pergunta"}.</span></div>
+      `;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function renderAnswers(answers) {
+      state.lastAnswers = answers;
+      elements.results.innerHTML = "";
+      elements.emptyState.style.display = answers.length ? "none" : "grid";
+      elements.copyBestButton.disabled = !answers.length;
+
+      answers.forEach((answer, index) => {
+        const card = document.createElement("article");
+        card.className = "answer-card";
+        card.innerHTML = `
+          <div class="answer-head">
+            <span class="answer-type">${escapeHtml(answer.type)}</span>
+            <span class="score">${answer.score}% encaixe</span>
+          </div>
+          <p class="answer-text">${escapeHtml(answer.text)}</p>
+          <div class="answer-actions">
+            <button class="btn secondary mini" type="button" data-copy="${index}">
+              <svg data-lucide="copy" aria-hidden="true"></svg>
+              Copiar
+            </button>
+            <button class="btn ghost mini" type="button" data-soften="${index}">
+              <svg data-lucide="feather" aria-hidden="true"></svg>
+              Mais suave
+            </button>
+            <button class="btn ghost mini" type="button" data-bolder="${index}">
+              <svg data-lucide="flame" aria-hidden="true"></svg>
+              Mais ousada
+            </button>
+          </div>
+        `;
+        elements.results.appendChild(card);
+      });
+
+      refreshIcons();
+    }
+
+    function getInput() {
+      const typed = elements.messageInput.value.trim();
+      const text = typed || state.ocrText.trim();
+      return {
+        text,
+        platform: elements.platformInput.value,
+        goal: elements.goalInput.value,
+        imageKind: elements.imageKindInput.value,
+        visual: elements.visualInput.value.trim(),
+        tone: getTone(),
+        interest: elements.interestRange.value,
+        detail: elements.detailInput.value.trim()
+      };
+    }
+
+    function createResponses(surpriseOnly = false) {
+      const input = getInput();
+      const baseText = input.text || (surpriseOnly ? "ideia diferente" : "");
+      const photoMode = isPhotoMode(input);
+      const answers = photoMode
+        ? generatePhotoAnswers({ ...input, text: baseText, surpriseOnly })
+        : generateAnswers({ ...input, text: baseText, surpriseOnly });
+      const finalAnswers = input.detail
+        ? answers.map((answer, index) => index === 0 ? { ...answer, text: polishPortuguese(personalize(answer.text, input.detail)) } : answer)
+        : answers;
+      const analysis = photoMode
+        ? { mood: imageKindLabels[input.imageKind] || "foto" }
+        : analyzeConversation(baseText, input.goal, input.platform, input.detail);
+      renderSummary(input, analysis);
+      renderAnswers(finalAnswers);
+      saveHistory(input, finalAnswers);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+      }
+      showToast("Mensagem copiada.");
+    }
+
+    function soften(text) {
+      return text
+        .replace(/Vou ser direto:?\s*/i, "")
+        .replace(/eu curti você/gi, "curti seu jeito")
+        .replace(/Topa sair comigo\?/gi, "topa continuar isso com calma?")
+        .replace(/perigo/gi, "mistério");
+    }
+
+    function bolder(text) {
+      if (/topa|vamos|bora/i.test(text)) return polishPortuguese(text.replace(/\.$/, "") + " Eu iria.");
+      return polishPortuguese(text.replace(/\.$/, "") + ". Gostei de voce e queria ver onde isso vai.");
+    }
+
+    function showToast(message) {
+      elements.toast.textContent = message;
+      elements.toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => elements.toast.classList.remove("show"), 2200);
+    }
+
+    function setOcrProgress(value) {
+      elements.ocrProgress.classList.add("active");
+      elements.ocrBar.style.width = `${Math.max(3, Math.round(value * 100))}%`;
+    }
+
+    async function readImageText() {
+      if (!state.imageFile) {
+        showToast("Envie um print primeiro.");
+        return;
+      }
+
+      if (!window.Tesseract) {
+        elements.ocrReadout.textContent = "OCR indisponivel agora. Digite ou cole o contexto no campo principal.";
+        elements.ocrReadout.classList.add("visible");
+        showToast("OCR indisponivel neste navegador.");
+        return;
+      }
+
+      elements.ocrButton.disabled = true;
+      elements.ocrButton.textContent = "Lendo...";
+      setOcrProgress(.05);
+
+      try {
+        const result = await Tesseract.recognize(state.imageFile, "por+eng", {
+          logger: (event) => {
+            if (event.status === "recognizing text") setOcrProgress(event.progress || .4);
+          }
+        });
+        const text = (result?.data?.text || "").trim();
+        state.ocrText = text;
+        elements.ocrReadout.textContent = text || "Não consegui ler texto suficiente. Preencha o contexto manualmente.";
+        elements.ocrReadout.classList.add("visible");
+        if (text && !elements.messageInput.value.trim()) {
+          elements.messageInput.value = extractUsefulLines(text);
+        }
+        showToast(text ? "Print lido." : "Leitura fraca, complete manualmente.");
+      } catch (error) {
+        elements.ocrReadout.textContent = "Não consegui ler o print. Tente um recorte mais claro ou preencha o contexto manualmente.";
+        elements.ocrReadout.classList.add("visible");
+        showToast("Não deu para ler o print.");
+      } finally {
+        setOcrProgress(1);
+        setTimeout(() => {
+          elements.ocrProgress.classList.remove("active");
+          elements.ocrBar.style.width = "0%";
+        }, 600);
+        elements.ocrButton.disabled = false;
+        elements.ocrButton.innerHTML = '<svg data-lucide="scan-text" aria-hidden="true"></svg>Ler print';
+        refreshIcons();
+      }
+    }
+
+    function extractUsefulLines(text) {
+      const lines = text
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line.length > 2 && !/^\d{1,2}:\d{2}$/.test(line))
+        .filter((line) => !/^(online|typing|digitando|enviar|curtir|seguir)$/i.test(line));
+      return lines.slice(-6).join("\n");
+    }
+
+    function saveHistory(input, answers) {
+      const item = {
+        at: new Date().toISOString(),
+        title: isPhotoMode(input) ? `${imageKindLabels[input.imageKind] || "foto"}: ${photoSubject(input)}` : input.text ? input.text.slice(0, 80) : `${input.goal} em ${input.platform}`,
+        platform: input.platform,
+        best: answers[0]?.text || ""
+      };
+      const history = loadHistory();
+      history.unshift(item);
+      localStorage.setItem("conversaboa-history", JSON.stringify(history.slice(0, 12)));
+      renderHistory();
+    }
+
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem("conversaboa-history") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function renderHistory() {
+      const history = loadHistory();
+      if (!history.length) {
+        elements.historyList.innerHTML = '<div class="panel-subtitle">Nenhuma resposta salva ainda.</div>';
+        return;
+      }
+      elements.historyList.innerHTML = history.map((item, index) => `
+        <button class="history-item" type="button" data-history="${index}">
+          <span>${new Date(item.at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })} · ${escapeHtml(item.platform)}</span>
+          <b>${escapeHtml(item.title)}</b>
+        </button>
+      `).join("");
+    }
+
+    function resetAll() {
+      state.imageFile = null;
+      state.imageDataUrl = "";
+      state.ocrText = "";
+      state.lastAnswers = [];
+      elements.imageInput.value = "";
+      elements.preview.removeAttribute("src");
+      elements.dropzone.classList.remove("has-image");
+      elements.ocrReadout.classList.remove("visible");
+      elements.ocrReadout.textContent = "";
+      elements.messageInput.value = "";
+      elements.imageKindInput.value = "conversa";
+      elements.visualInput.value = "";
+      elements.goalInput.value = "responder";
+      elements.detailInput.value = "";
+      elements.results.innerHTML = "";
+      elements.summary.classList.remove("visible");
+      elements.emptyState.style.display = "grid";
+      elements.copyBestButton.disabled = true;
+    }
+
+    function refreshIcons() {
+      if (window.lucide) lucide.createIcons();
+    }
+
+    elements.imageInput.addEventListener("change", () => {
+      const file = elements.imageInput.files?.[0];
+      if (!file) return;
+      state.imageFile = file;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.imageDataUrl = String(reader.result || "");
+        elements.preview.src = state.imageDataUrl;
+        elements.dropzone.classList.add("has-image");
+        showToast("Print carregado.");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    elements.ocrButton.addEventListener("click", readImageText);
+    elements.clearImageButton.addEventListener("click", () => {
+      state.imageFile = null;
+      state.imageDataUrl = "";
+      state.ocrText = "";
+      elements.imageInput.value = "";
+      elements.preview.removeAttribute("src");
+      elements.dropzone.classList.remove("has-image");
+      elements.ocrReadout.classList.remove("visible");
+      showToast("Print removido.");
+    });
+
+    elements.imageKindInput.addEventListener("change", () => {
+      if (elements.imageKindInput.value !== "conversa" && elements.goalInput.value === "responder") {
+        elements.goalInput.value = "iniciar pela foto";
+      }
+      if (elements.imageKindInput.value === "conversa" && elements.goalInput.value === "iniciar pela foto") {
+        elements.goalInput.value = "responder";
+      }
+    });
+
+    elements.generateButton.addEventListener("click", () => createResponses(false));
+    elements.surpriseButton.addEventListener("click", () => createResponses(true));
+    elements.resetButton.addEventListener("click", resetAll);
+    elements.copyBestButton.addEventListener("click", () => {
+      if (state.lastAnswers[0]) copyText(state.lastAnswers[0].text);
+    });
+
+    elements.results.addEventListener("click", (event) => {
+      const copy = event.target.closest("[data-copy]");
+      const soft = event.target.closest("[data-soften]");
+      const bold = event.target.closest("[data-bolder]");
+      if (copy) copyText(state.lastAnswers[Number(copy.dataset.copy)]?.text || "");
+      if (soft) copyText(soften(state.lastAnswers[Number(soft.dataset.soften)]?.text || ""));
+      if (bold) copyText(bolder(state.lastAnswers[Number(bold.dataset.bolder)]?.text || ""));
+    });
+
+    elements.historyList.addEventListener("click", (event) => {
+      const item = event.target.closest("[data-history]");
+      if (!item) return;
+      const record = loadHistory()[Number(item.dataset.history)];
+      if (record?.best) copyText(record.best);
+    });
+
+    elements.clearHistoryButton.addEventListener("click", () => {
+      localStorage.removeItem("conversaboa-history");
+      renderHistory();
+      showToast("Historico apagado.");
+    });
+
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("./conversaboa-sw.js").catch(() => {});
+    }
+
+    window.addEventListener("online", () => { elements.connectionText.textContent = "Online"; });
+    window.addEventListener("offline", () => { elements.connectionText.textContent = "Modo offline"; });
+    elements.connectionText.textContent = navigator.onLine ? "Pronto para usar" : "Modo offline";
+
+    renderHistory();
+    refreshIcons();
+  </script>
+
+
+</body></html>
